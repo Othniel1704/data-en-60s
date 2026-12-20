@@ -265,8 +265,11 @@ def build_plan(words, duration, x0, x1, moments, t_start, series_labels, chart):
 
     for t, year, m in events:
         hl = None
+        year_end_raw = m.get("annee_fin") if m else None
+        year_end = float(year_end_raw) if year_end_raw is not None else None
         if m and (m.get("texte") or m.get("serie")):
-            hl = {"t": t, "year": year, "year_end": m.get("annee_fin"), "serie": serie_label(m.get("serie")),
+            hl = {"t": t, "year": float(year) if year is not None else None,
+                  "year_end": year_end, "serie": serie_label(m.get("serie")),
                   "texte": m.get("texte", "")}
         if year is None:
             if hl:
@@ -508,7 +511,7 @@ class Renderer:
         active = [h for h in self.highlights if h["t"] <= t < h["t"] + HIGHLIGHT_DUR]
         for h in active[-1:]:
             p = smooth((t - h["t"]) / 0.2) * (1 - smooth((t - h["t"] - HIGHLIGHT_DUR + 0.3) / 0.3)) * chart_a
-            year = h["year"]
+            year = float(h["year"]) if h["year"] is not None else None
             lab = h["serie"]
             if self.kind == "bar_race":
                 if lab and lab in self.pos and h["texte"]:
@@ -522,10 +525,11 @@ class Renderer:
                 continue
             if year is None:
                 continue
-            if h.get("year_end"):
-                ax.axvspan(year, h["year_end"], color=ACCENT, alpha=0.16 * p, lw=0, zorder=1)
-            if h.get("year_end"):
-                year = (year + h["year_end"]) / 2
+            year_end = float(h["year_end"]) if h.get("year_end") is not None else None
+            if year_end:
+                ax.axvspan(year, year_end, color=ACCENT, alpha=0.16 * p, lw=0, zorder=1)
+            if year_end:
+                year = (year + year_end) / 2
             if lab:
                 yv = interp(self.series[lab], year)
                 pulse = 1 + 0.25 * np.sin((t - h["t"]) * 9)
