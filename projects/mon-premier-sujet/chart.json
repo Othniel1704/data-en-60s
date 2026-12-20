@@ -1,0 +1,22 @@
+{
+  "slug": "pib-habitant-france-usa",
+  "titre": "Le décrochage économique de la France face aux États-Unis",
+  "accroche": "Le fossé secret avec les USA",
+  "format": "duel",
+  "angle": "Révèle l'écart de richesse perçu par les actifs et alimente les débats sur le pouvoir d'achat.",
+  "indicateur": "NY.GDP.PCAP.CD",
+  "pays": [
+    "FRA",
+    "USA"
+  ],
+  "debut": 1990,
+  "fin": 2023,
+  "graphique": "line",
+  "unite": "$",
+  "indicateur_nom": "GDP per capita (current US$)",
+  "source": "Banque mondiale",
+  "iso2": {
+    "France": "fr",
+    "United States": "us"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "texte_ecran": "Le fossé secret de richesse avec les USA",
+  "sous_titre": "PIB par habitant en dollars actuels, 1990-2023",
+  "narration": "Le fossé secret avec les USA vous choque t il. En 1990, la France et les États Unis jouent dans la même cour. Regarde. En 1990, la France affiche vingt et un mille dollars par habitant contre vingt trois mille pour les Américains. Mais l écart se creuse. En 2008, la France atteint un pic à plus de quarante cinq mille dollars. Sauf que les États Unis s'envolent. En 2023, le PIB américain explose à quatre vingt deux mille dollars contre quarante quatre mille pour la France. Un gouffre x3.5 pour les États Unis contre x2.1 pour la France. Cet écart monumental est probablement lié à la productivité et aux géants de la tech. Et dire qu'au départ, l écart était si mince.",
+  "moments": [
+    {
+      "mot": "Regarde",
+      "annee": "1990",
+      "texte": "Le départ en 1990"
+    },
+    {
+      "mot": "2008",
+      "annee": "2008",
+      "texte": "Pic français en 2008"
+    },
+    {
+      "mot": "2023",
+      "annee": "2023",
+      "texte": "L explosion américaine"
+    }
+  ],
+  "ecart": [
+    "France",
+    "États-Unis"
+  ],
+  "titre_youtube": "La France est-elle vraiment plus pauvre que les USA ? 🇺🇸",
+  "description": "Le PIB par habitant entre la France et les États-Unis raconte une histoire fascinante. De 1990 à 2023, l'écart de richesse n'a cessé de grandir. Données de la Banque mondiale.\n\n#economie #france #usa #pauvrete #richesse",
+  "tags": [
+    "economie",
+    "france",
+    "usa",
+    "pib",
+    "argent",
+    "richesse",
+    "travail",
+    "statistiques",
+    "banquemondiale",
+    "data"
+  ],
+  "commentaire_epingle": "Selon vous, qu'est-ce qui explique un tel écart entre la France et les États-Unis ?"
+}
