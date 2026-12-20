@@ -1,0 +1,19 @@
+# Secrets - ne jamais pousser sur GitHub
+.env
+client_secret.json
+token.json
+
+# Environnement Python local
+.venv/
+__pycache__/
+**/__pycache__/
+
+# Medias generes (lourds) - telecharge-les depuis l'artefact GitHub Actions
+# Les JSON/CSV dans projects/ sont versionnés (chart.json, script.json, data.csv...)
+projects/**/voice.mp3
+projects/**/sfx.wav
+projects/**/final.mp4
+projects/**/apercu.mp4
+
+# Cache drapeaux (re-telecharges automatiquement)
+ds/cache/

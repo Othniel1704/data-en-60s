@@ -1,0 +1,105 @@
+# .github/workflows/render.yml
+#
+# Rendu cloud : génère la voix off et la vidéo finale sur GitHub Actions
+# (Ubuntu gratuit, FFmpeg inclus, ~3 min par vidéo).
+#
+# AVANT DE L'UTILISER :
+#   1. Pousse ton projet sur GitHub (git push).
+#   2. Dans Settings > Secrets and variables > Actions, ajoute :
+#        GEMINI_API_KEY   ta clé Gemini  (si tu veux aussi générer le script depuis Actions)
+#   3. Le dossier projects/<slug>/ DOIT déjà contenir chart.json, data.csv et script.json
+#      validé (étape "script_valide"). Pousse-les avec `git push` avant de lancer le workflow.
+#   4. Va dans l'onglet Actions > "Rendu cloud" > Run workflow, entre le slug, clique Go.
+#   5. Une fois terminé, télécharge l'artefact "video-<slug>" (final.mp4 + miniature.jpg).
+#
+# COÛT : 0 € sur le plan gratuit GitHub (2 000 min/mois d'Ubuntu).
+
+name: Rendu cloud
+
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Slug du projet (ex: internet-mobile-devine)"
+        required: true
+        type: string
+      preview:
+        description: "Aperçu rapide (basse qualité) ?"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout du dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Installer FFmpeg
+        run: sudo apt-get install -y ffmpeg
+
+      - name: Installer les dépendances Python
+        run: pip install -r requirements.txt
+
+      - name: Vérifier que le projet existe et est prêt
+        run: |
+          if [ ! -d "projects/${{ inputs.slug }}" ]; then
+            echo "ERREUR : le dossier projects/${{ inputs.slug }} n'existe pas."
+            echo "Crée le projet localement (ideas + new + script + approve), pousse-le sur Git, puis relance ce workflow."
+            exit 1
+          fi
+          if [ ! -f "projects/${{ inputs.slug }}/script.json" ]; then
+            echo "ERREUR : script.json absent. Lance d'abord : python main.py script ${{ inputs.slug }} puis approve."
+            exit 1
+          fi
+
+      - name: Générer la voix off + la vidéo
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          if [ "${{ inputs.preview }}" = "true" ]; then
+            python main.py voice ${{ inputs.slug }}
+            python main.py render ${{ inputs.slug }} --preview
+          else
+            python main.py make ${{ inputs.slug }}
+          fi
+
+      - name: Uploader la vidéo comme artefact GitHub
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ inputs.slug }}
+          path: |
+            projects/${{ inputs.slug }}/final.mp4
+            projects/${{ inputs.slug }}/apercu.mp4
+            projects/${{ inputs.slug }}/miniature.jpg
+            projects/${{ inputs.slug }}/voice.mp3
+            projects/${{ inputs.slug }}/words.json
+            projects/${{ inputs.slug }}/step.txt
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Résumé
+        run: |
+          echo "### Rendu terminé pour \`${{ inputs.slug }}\`" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "Télécharge l'artefact **video-${{ inputs.slug }}** dans l'onglet Actions de ton dépôt." >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "Ensuite sur ta machine :" >> $GITHUB_STEP_SUMMARY
+          echo '```bash' >> $GITHUB_STEP_SUMMARY
+          echo "# Copie final.mp4 et miniature.jpg dans projects/${{ inputs.slug }}/" >> $GITHUB_STEP_SUMMARY
+          echo "python main.py approve ${{ inputs.slug }}" >> $GITHUB_STEP_SUMMARY
+          echo "python main.py upload  ${{ inputs.slug }} --publish-at 2026-01-15T18:00:00+01:00" >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY

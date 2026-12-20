@@ -1,0 +1,44 @@
+# Configuration de la chaîne. Modifie librement.
+
+[channel]
+name = "Data en 60s"
+handle = "@dataen60s"          # ton identifiant YouTube / TikTok
+langue = "fr"
+concept = """Chaîne francophone de Shorts data : chaque vidéo raconte une statistique réelle et surprenante
+à partir de données publiques (Banque mondiale, INSEE, Eurostat...), avec un graphique animé.
+Les sujets couvrent tout ce qui touche le quotidien des gens : argent, emploi, santé, éducation,
+énergie, démographie, tech — en France, en Afrique ou dans le monde entier.
+Ton : curieux, direct, accessible, jamais moralisateur. Pas de conseil santé ni financier."""
+
+[gemini]
+model = "gemini-flash-latest"   # change si Google renomme ses modèles (ex: "gemini-2.5-flash")
+
+[voix]
+# Choix du moteur de voix off :
+#   "edge"        — voix de synthèse gratuite (Microsoft Edge-TTS), aucun compte nécessaire
+#   "elevenlabs"  — voix très naturelle (compte gratuit : https://elevenlabs.io)
+#   "manuel"      — tu enregistres toi-même la narration et déposes voice.mp3
+moteur = "edge"
+
+# Paramètres Edge-TTS (utilisés uniquement si moteur = "edge")
+voix_edge = "fr-FR-HenriNeural" # autres : fr-FR-DeniseNeural, fr-FR-RemyMultilingualNeural
+vitesse = "+8%"
+
+# Paramètres ElevenLabs (utilisés uniquement si moteur = "elevenlabs")
+# Trouve l'ID d'une voix francophone sur https://elevenlabs.io/app/voice-library
+# Voix françaises recommandées :
+#   "fr-FR-Standard"  — cherche "French" sur la bibliothèque
+#   Tu peux aussi cloner ta propre voix (5 min d'enregistrement)
+voix_elevenlabs = "nPczCjzI2devNBz1zQrb"  # remplace par l'ID de la voix choisie
+modele_elevenlabs = "eleven_multilingual_v2"  # ou "eleven_turbo_v2_5" (plus rapide)
+
+[video]
+fps = 30
+mots_min = 170                  # 170 à 200 mots = 1 min à 1 min 10 (éligible TikTok Rewards)
+mots_max = 200
+musique = ""                    # chemin optionnel vers un mp3 libre de droits (ex: bibliothèque audio YouTube)
+volume_musique = 0.08
+
+[youtube]
+categorie = "27"                # 27 = Éducation
+visibilite = "private"          # private : tu vérifies dans YouTube Studio avant de publier

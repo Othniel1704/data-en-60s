@@ -1,0 +1,191 @@
+[
+  {
+    "slug": "diaspora-pib-mali-senegal",
+    "titre": "Qui fait vraiment vivre l'économie : les investisseurs ou la diaspora ?",
+    "accroche": "La diaspora envoie plus de 10% du PIB !",
+    "format": "duel",
+    "angle": "Montrer que l'argent des familles à l'étranger pèse plus lourd que l'aide internationale ou certains secteurs industriels, ce qui déclenche la fierté de la diaspora et des débats sur le développement.",
+    "indicateur": "BX.TRF.PWKR.DT.GD.ZS",
+    "pays": [
+      "MLI",
+      "SEN",
+      "CIV",
+      "FRA"
+    ],
+    "debut": 2010,
+    "fin": 2023,
+    "graphique": "line",
+    "unite": "%"
+  },
+  {
+    "slug": "smartphone-ghana-france",
+    "titre": "Le taux d'équipement mobile va vous choquer",
+    "accroche": "Plus de téléphones que d'habitants au Ghana ?",
+    "format": "remontada",
+    "angle": "Révéler que certains pays d'Afrique de l'Ouest affichent un taux d'abonnements mobiles supérieur à 100%, dépassant parfois les standards européens affichés, brisant l'idée reçue d'un retard technologique.",
+    "indicateur": "IT.CEL.SETS.P2",
+    "pays": [
+      "GHA",
+      "FRA",
+      "CIV",
+      "NGA"
+    ],
+    "debut": 2010,
+    "fin": 2023,
+    "graphique": "line",
+    "unite": ""
+  },
+  {
+    "slug": "chomage-jeunes-france-afrique",
+    "titre": "Où est-ce le plus dur de trouver un premier emploi ?",
+    "accroche": "Près de 30% de chômage des jeunes",
+    "format": "classement",
+    "angle": "Mettre en compétition le taux de chômage des 15-24 ans en France et dans plusieurs pays d'Afrique de l'Ouest, touchant directement à l'avenir des jeunes et aux difficultés d'insertion professionnelle.",
+    "indicateur": "SL.UEM.1524.ZS",
+    "pays": [
+      "FRA",
+      "SEN",
+      "NGA",
+      "GHA",
+      "BFA",
+      "CIV"
+    ],
+    "debut": 2012,
+    "fin": 2023,
+    "graphique": "bar_race",
+    "unite": "%"
+  },
+  {
+    "slug": "pib-habitant-course",
+    "titre": "La vérité sur l'écart de richesse entre la France et ses partenaires",
+    "accroche": "Multiplié par 10 en 20 ans ?",
+    "format": "classement",
+    "angle": "Une course de barres visuelle et brutale sur le PIB par habitant en dollars, provoquant des réactions massives sur le coût de la vie et les inégalités mondiales.",
+    "indicateur": "NY.GDP.PCAP.CD",
+    "pays": [
+      "FRA",
+      "CIV",
+      "SEN",
+      "GHA",
+      "NGA",
+      "MLI"
+    ],
+    "debut": 2000,
+    "fin": 2023,
+    "graphique": "bar_race",
+    "unite": "$"
+  },
+  {
+    "slug": "urbanisation-vitesse-afrique",
+    "titre": "Le boom des villes en Afrique de l'Ouest va vous surprendre",
+    "accroche": "Plus de 50% de population urbaine !",
+    "format": "remontada",
+    "angle": "Montrer la bascule rapide des campagnes vers les grandes métropoles africaines par rapport à la France, illustrant la transformation démographique fulgurante du continent.",
+    "indicateur": "SP.URB.TOTL.IN.ZS",
+    "pays": [
+      "GHA",
+      "CIV",
+      "SEN",
+      "FRA",
+      "MLI"
+    ],
+    "debut": 2000,
+    "fin": 2023,
+    "graphique": "line",
+    "unite": "%"
+  },
+  {
+    "slug": "internet-mobile-devine",
+    "titre": "Quel pays d'Afrique de l'Ouest se connecte le plus ?",
+    "accroche": "Devine quel pays surfe le plus !",
+    "format": "devine",
+    "angle": "Faire deviner le champion de l'accès à internet parmi les pays d'Afrique de l'Ouest avant de révéler le classement, incitant les spectateurs à commenter pour défendre leur pays.",
+    "indicateur": "IT.NET.USER.ZS",
+    "pays": [
+      "NGA",
+      "GHA",
+      "CIV",
+      "SEN",
+      "FRA"
+    ],
+    "debut": 2010,
+    "fin": 2023,
+    "graphique": "bar_race",
+    "unite": "%"
+  },
+  {
+    "slug": "esperance-vie-rattrapage",
+    "titre": "L'évolution folle de l'espérance de vie depuis l'an 2000",
+    "accroche": "Gagné 15 ans d'espérance de vie !",
+    "format": "remontada",
+    "angle": "Mettre en avant les progrès sanitaires massifs dans certains pays d'Afrique de l'Ouest qui réduisent l'écart avec la France à un rythme inattendu.",
+    "indicateur": "SP.DYN.LE00.IN",
+    "pays": [
+      "SEN",
+      "GHA",
+      "FRA",
+      "MLI",
+      "NGA"
+    ],
+    "debut": 2000,
+    "fin": 2023,
+    "graphique": "line",
+    "unite": "ans"
+  },
+  {
+    "slug": "remises-diaspora-nigeria",
+    "titre": "Le poids monumental de la diaspora nigériane en dollars",
+    "accroche": "20 milliards de dollars par an !",
+    "format": "duel",
+    "angle": "Révéler le volume gigantesque des transferts d'argent de la diaspora vers le Nigeria comparé au PIB de petits pays voisins, provoquant l'étonnement général.",
+    "indicateur": "BX.TRF.PWKR.CD.DT",
+    "pays": [
+      "NGA",
+      "SEN",
+      "MLI",
+      "GHA"
+    ],
+    "debut": 2010,
+    "fin": 2023,
+    "graphique": "line",
+    "unite": "$"
+  },
+  {
+    "slug": "electricite-acces-duel",
+    "titre": "Où l'accès à l'électricité progresse le plus vite ?",
+    "accroche": "De 30% à 90% d'électricité en 20 ans",
+    "format": "remontada",
+    "angle": "Illustrer les efforts massifs d'électrification rurale et urbaine en Afrique de l'Ouest avec une courbe spectaculaire qui surprendra ceux qui croient que rien ne change.",
+    "indicateur": "EG.ELC.ACCS.ZS",
+    "pays": [
+      "GHA",
+      "SEN",
+      "CIV",
+      "BFA",
+      "MLI"
+    ],
+    "debut": 2000,
+    "fin": 2023,
+    "graphique": "line",
+    "unite": "%"
+  },
+  {
+    "slug": "femme-enfants-demographie",
+    "titre": "La chute de la fécondité : le grand bouleversement",
+    "accroche": "Moins de 5 enfants par femme !",
+    "format": "classement",
+    "angle": "Traiter le sujet sensible et fascinant de la transition démographique et du nombre d'enfants par femme, brisant les clichés sur l'évolution des familles en Afrique de l'Ouest.",
+    "indicateur": "SP.DYN.TFRT.IN",
+    "pays": [
+      "NGA",
+      "GHA",
+      "SEN",
+      "CIV",
+      "FRA"
+    ],
+    "debut": 2000,
+    "fin": 2023,
+    "graphique": "bar_race",
+    "unite": ""
+  }
+]
